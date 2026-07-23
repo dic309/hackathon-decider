@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", "JetBrains Mono", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #d0d0d5;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* 安全区域适配（iPhone刘海屏） */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 防止微信浏览器下拉露底 */
+html, body {
+  overscroll-behavior: none;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 霓虹发光边框 */
+.neon-border {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#12121a, #12121a),
+    linear-gradient(135deg, #00ffd533, #ff00ff33);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.neon-border-cyan {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#12121a, #12121a),
+    linear-gradient(135deg, #00ffd522, #00bfa522);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.neon-border-magenta {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#12121a, #12121a),
+    linear-gradient(135deg, #ff00ff22, #b000ff22);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* 霓虹文字 */
+.neon-text-cyan {
+  color: #00ffd5;
+  text-shadow: 0 0 6px rgba(0, 255, 213, 0.3);
+}
+
+.neon-text-magenta {
+  color: #ff00ff;
+  text-shadow: 0 0 6px rgba(255, 0, 255, 0.3);
+}
+
+/* 自定义滑块 - 移动端友好 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #00ffd544, #ff00ff44);
+  outline: none;
+  /* 移动端增大触摸区域 */
+  margin: 8px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00ffd5;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0, 255, 213, 0.4);
+  transition: box-shadow 0.15s;
+}
+
+@media (min-width: 768px) {
+  input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00ffd5;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 6px rgba(0, 255, 213, 0.4);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border-radius: 2px;
+}
+
+/* 按钮微交互 */
+.btn-neon {
+  position: relative;
+  transition: all 0.15s ease;
+}
+.btn-neon:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .btn-neon:hover {
+    box-shadow: 0 0 12px rgba(0, 255, 213, 0.2);
+    transform: translateY(-0.5px);
+  }
+  .btn-neon:hover:active {
+    transform: translateY(0);
+  }
+}
+
+/* 移动端触摸高亮 */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 输入框聚焦时防止缩放（iOS） */
+input[type="text"], textarea, select {
+  font-size: 16px !important;
+}
+
+/* 移动端卡片触摸反馈 */
+@media (hover: none) {
+  .track-card-touch:active {
+    background-color: rgba(0, 255, 213, 0.05);
+  }
+}
